@@ -1,11 +1,7 @@
 
-# 📝 Interactive To-Do List Web Application
+# ✦ Taskora – Personal Daily Planner
 
-## 📌 Project Overview
-
-The Interactive To-Do List Web Application is a simple and responsive task management application developed using HTML, CSS, and JavaScript.
-
-It helps users organize their daily activities by adding, editing, deleting, and completing tasks.
+A modern and interactive To-Do List Web Application designed to organize daily tasks and improve productivity.
 
 ## ✨ Features
 
@@ -14,10 +10,20 @@ It helps users organize their daily activities by adding, editing, deleting, and
 - Delete tasks
 - Mark tasks as completed
 - Filter tasks (All, Pending, Completed)
-- Display total, pending, and completed task counts
+- Display total, pending and completed task counts
+- Set task priorities (Low, Medium, High)
+- Add due dates
 - Save tasks using Browser Local Storage
 - Light and Dark Mode
-- Responsive user interface
+- Responsive design for mobile and desktop
+
+## 🎨 Design
+
+- Minimalist Lavender and Cream theme
+- Modern productivity dashboard
+- Elegant typography
+- Interactive task cards
+- Smooth animations
 
 ## 🛠️ Technologies Used
 
@@ -28,37 +34,40 @@ It helps users organize their daily activities by adding, editing, deleting, and
 
 ## 📂 Project Structure
 
-Todo-List-Application/
+```text
+Taskora/
 │
 ├── index.html
 ├── style.css
 ├── script.js
 └── README.md
+```
 
 ## 🚀 How to Run
 
-1. Download or clone this repository.
+1. Clone or download this repository.
 2. Open the project folder.
-3. Open index.html in a web browser.
-4. Start adding and managing your tasks.
+3. Open `index.html` in your browser.
+4. Start organizing your daily tasks!
 
 ## 💾 Data Storage
 
-The application uses Browser Local Storage to save tasks.
-Tasks remain available even after refreshing or reopening the browser on the same device and browser.
+Taskora uses Browser Local Storage to save tasks and theme preferences.
+
+Your saved tasks remain available after refreshing the page on the same browser and device.
 
 ## 🎯 Project Objective
 
-The main objective of this project is to understand and implement front-end web development concepts using HTML, CSS, and JavaScript.
+The objective of this project is to understand and implement front-end web development concepts through an interactive task management application.
 
 ## 👩‍💻 Developed By
 
-Name: Sharfun Nisha S.
+**Name:** Sharfun Nisha S.
 
-Department: Artificial Intelligence and Data Science
+**Department:** Artificial Intelligence and Data Science
 
-Project: Full Stack Development – Task 02
+**Project:** Full Stack Development – Task 02
 
 ## 📄 License
 
-This project is created for educational purposes.
+Created for educational purposes.

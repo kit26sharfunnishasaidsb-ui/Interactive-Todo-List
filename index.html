@@ -1,89 +1,165 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do List</title>
+    <title>Taskora | Personal Planner</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="app-container">
+<div class="dashboard">
 
-        <header class="header">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <span>taskora<span class="dot">.</span></span>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active">◈ &nbsp; My Tasks</a>
+            <a href="#taskForm" class="nav-link">＋ &nbsp; Add Task</a>
+            <a href="#taskList" class="nav-link">▤ &nbsp; Task List</a>
+        </nav>
+
+        <div class="sidebar-note">
+            <span class="note-icon">✧</span>
+            <h3>Small steps.</h3>
+            <h3>Big progress.</h3>
+            <p>Make today count.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <span class="profile-circle">S</span>
             <div>
-                <h1>My To-Do List</h1>
-                <p>Organize your day, achieve your goals.</p>
+                <strong>My Planner</strong>
+                <small>Personal workspace</small>
             </div>
-            <button id="themeToggle">🌙</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                <h1>My Daily Planner <span>✦</span></h1>
+                <p class="subtitle">A little progress every day adds up.</p>
+            </div>
+
+            <button id="themeToggle" aria-label="Toggle theme">☾</button>
         </header>
 
-        <main>
-            <section class="stats">
-                <div class="stat-card">
-                    <h2 id="totalCount">0</h2>
-                    <p>Total Tasks</p>
+        <section class="welcome-banner">
+            <div>
+                <p class="banner-label">MAKE TODAY PRODUCTIVE</p>
+                <h2>Plan it. Do it. <span>Own it.</span></h2>
+                <p>Keep your priorities clear and your goals closer.</p>
+            </div>
+            <div class="banner-art">✧</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card total-card">
+                <span class="stat-icon">▤</span>
+                <p>Total Tasks</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card pending-card">
+                <span class="stat-icon">◷</span>
+                <p>Pending Tasks</p>
+                <h2 id="pendingCount">0</h2>
+            </div>
+
+            <div class="stat-card completed-card">
+                <span class="stat-icon">✓</span>
+                <p>Completed Tasks</p>
+                <h2 id="completedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="planner-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">GET THINGS DONE</p>
+                    <h2>Create a task</h2>
                 </div>
+                <span class="heading-star">✳</span>
+            </div>
 
-                <div class="stat-card">
-                    <h2 id="pendingCount">0</h2>
-                    <p>Pending</p>
-                </div>
+            <form id="taskForm">
 
-                <div class="stat-card">
-                    <h2 id="completedCount">0</h2>
-                    <p>Completed</p>
-                </div>
-            </section>
-
-            <section class="task-input">
-                <h2>Add New Task</h2>
-
-                <form id="taskForm">
+                <div class="form-group task-name">
+                    <label for="taskInput">TASK NAME</label>
                     <input
                         type="text"
                         id="taskInput"
                         placeholder="What needs to be done?"
                         required
                     >
-
-                    <select id="priority">
-                        <option value="Low">Low Priority</option>
-                        <option value="Medium" selected>Medium Priority</option>
-                        <option value="High">High Priority</option>
-                    </select>
-
-                    <input type="date" id="dueDate">
-
-                    <button type="submit" id="addButton">
-                        + Add Task
-                    </button>
-                </form>
-            </section>
-
-            <section class="tasks-section">
-                <div class="filter-buttons">
-                    <button class="filter active" data-filter="all">All</button>
-                    <button class="filter" data-filter="pending">Pending</button>
-                    <button class="filter" data-filter="completed">Completed</button>
                 </div>
 
-                <ul id="taskList"></ul>
+                <div class="form-group">
+                    <label for="priority">PRIORITY</label>
+                    <select id="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
 
-                <p id="emptyMessage">
-                    No tasks yet. Add your first task!
-                </p>
-            </section>
-        </main>
+                <div class="form-group">
+                    <label for="dueDate">DUE DATE</label>
+                    <input type="date" id="dueDate">
+                </div>
+
+                <button type="submit" id="addButton">＋ Add Task</button>
+
+            </form>
+        </section>
+
+        <section class="tasks-section">
+
+            <div class="tasks-heading">
+                <div>
+                    <p class="eyebrow">YOUR TO-DO LIST</p>
+                    <h2>Tasks & Activities</h2>
+                </div>
+
+                <span class="live-label">
+                    <span></span> LIVE LIST
+                </span>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter active" data-filter="all">All Tasks</button>
+                <button class="filter" data-filter="pending">Pending</button>
+                <button class="filter" data-filter="completed">Completed</button>
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <div id="emptyMessage">
+                <div class="empty-icon">✧</div>
+                <h3>Nothing on your list yet!</h3>
+                <p>Add a task above and start making progress.</p>
+            </div>
+
+        </section>
 
         <footer>
-            <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+            <span>Made with care ✦</span>
+            <span>YOUR DAY, YOUR WAY.</span>
         </footer>
 
-    </div>
+    </main>
 
-    <script src="script.js"></script>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

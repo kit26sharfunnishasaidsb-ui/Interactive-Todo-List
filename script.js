@@ -3,6 +3,7 @@ const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
 const priorityInput = document.getElementById("priority");
 const dueDateInput = document.getElementById("dueDate");
+
 const taskList = document.getElementById("taskList");
 const emptyMessage = document.getElementById("emptyMessage");
 
@@ -17,24 +18,24 @@ let tasks = JSON.parse(localStorage.getItem("todoTasks")) || [];
 let currentFilter = "all";
 let editingId = null;
 
-// Save tasks in Local Storage
+// SAVE TASKS
+
 function saveTasks() {
     localStorage.setItem("todoTasks", JSON.stringify(tasks));
 }
 
-// Add or Edit Task
+// ADD OR UPDATE TASK
+
 taskForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const title = taskInput.value.trim();
 
-    if (title === "") {
-        alert("Please enter a task!");
-        return;
-    }
+    if (!title) return;
 
     if (editingId !== null) {
-        tasks = tasks.map(function(task) {
+
+        tasks = tasks.map(task => {
             if (task.id === editingId) {
                 return {
                     ...task,
@@ -43,13 +44,15 @@ taskForm.addEventListener("submit", function(event) {
                     dueDate: dueDateInput.value
                 };
             }
+
             return task;
         });
 
         editingId = null;
-        addButton.textContent = "+ Add Task";
+        addButton.textContent = "＋ Add Task";
 
     } else {
+
         const newTask = {
             id: Date.now(),
             title: title,
@@ -62,13 +65,16 @@ taskForm.addEventListener("submit", function(event) {
     }
 
     saveTasks();
-    renderTasks();
     taskForm.reset();
     priorityInput.value = "Medium";
+
+    renderTasks();
 });
 
-// Display Tasks
+// DISPLAY TASKS
+
 function renderTasks() {
+
     taskList.innerHTML = "";
 
     let filteredTasks = tasks;
@@ -82,22 +88,30 @@ function renderTasks() {
     }
 
     filteredTasks.forEach(function(task) {
-        const li = document.createElement("li");
 
+        const li = document.createElement("li");
         li.className = "task-item";
+
         if (task.completed) {
             li.classList.add("completed");
         }
+
+        // CHECKBOX
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
         checkbox.checked = task.completed;
 
         checkbox.addEventListener("change", function() {
+
             task.completed = checkbox.checked;
+
             saveTasks();
             renderTasks();
+
         });
+
+        // TASK DETAILS
 
         const details = document.createElement("div");
         details.className = "task-details";
@@ -106,53 +120,82 @@ function renderTasks() {
         heading.textContent = task.title;
 
         const date = document.createElement("p");
-        date.textContent = task.dueDate
-            ? "Due: " + task.dueDate
-            : "No due date";
 
-        const priority = document.createElement("span");
-        priority.className = "priority " + task.priority;
-        priority.textContent = task.priority + " Priority";
+        date.textContent = task.dueDate
+            ? "Due date: " + task.dueDate
+            : "No due date";
 
         details.appendChild(heading);
         details.appendChild(date);
 
+        // PRIORITY
+
+        const priority = document.createElement("span");
+
+        priority.className = "priority " + task.priority;
+        priority.textContent = task.priority + " Priority";
+
+        // ACTION BUTTONS
+
         const actions = document.createElement("div");
         actions.className = "task-actions";
 
+        // EDIT
+
         const editButton = document.createElement("button");
+
         editButton.className = "edit-btn";
-        editButton.textContent = "✏️ Edit";
+        editButton.textContent = "✎ Edit";
 
         editButton.addEventListener("click", function() {
+
             taskInput.value = task.title;
             priorityInput.value = task.priority;
             dueDateInput.value = task.dueDate || "";
 
             editingId = task.id;
+
             addButton.textContent = "Update Task";
 
             taskInput.focus();
+
+            taskForm.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
         });
 
+        // DELETE
+
         const deleteButton = document.createElement("button");
+
         deleteButton.className = "delete-btn";
-        deleteButton.textContent = "🗑 Delete";
+        deleteButton.textContent = "✕ Delete";
 
         deleteButton.addEventListener("click", function() {
-            if (confirm("Are you sure you want to delete this task?")) {
+
+            if (confirm("Do you want to delete this task?")) {
+
                 tasks = tasks.filter(item => item.id !== task.id);
 
                 if (editingId === task.id) {
+
                     editingId = null;
                     taskForm.reset();
-                    addButton.textContent = "+ Add Task";
+
+                    priorityInput.value = "Medium";
+                    addButton.textContent = "＋ Add Task";
                 }
 
                 saveTasks();
                 renderTasks();
+
             }
+
         });
+
+        // APPEND ELEMENTS
 
         actions.appendChild(editButton);
         actions.appendChild(deleteButton);
@@ -163,55 +206,81 @@ function renderTasks() {
         li.appendChild(actions);
 
         taskList.appendChild(li);
+
     });
 
     emptyMessage.style.display =
         filteredTasks.length === 0 ? "block" : "none";
 
     updateCounts();
+
 }
 
-// Update Task Counts
+// UPDATE COUNTS
+
 function updateCounts() {
-    totalCount.textContent = tasks.length;
 
-    const completed = tasks.filter(task => task.completed).length;
-    const pending = tasks.length - completed;
+    const total = tasks.length;
 
+    const completed = tasks.filter(
+        task => task.completed
+    ).length;
+
+    const pending = total - completed;
+
+    totalCount.textContent = total;
     pendingCount.textContent = pending;
     completedCount.textContent = completed;
+
 }
 
-// Filter Buttons
+// FILTER TASKS
+
 document.querySelectorAll(".filter").forEach(function(button) {
+
     button.addEventListener("click", function() {
+
         document.querySelectorAll(".filter").forEach(btn => {
             btn.classList.remove("active");
         });
 
         button.classList.add("active");
+
         currentFilter = button.dataset.filter;
 
         renderTasks();
+
     });
+
 });
 
-// Dark Mode
+// DARK MODE
+
 themeToggle.addEventListener("click", function() {
+
     document.body.classList.toggle("dark-mode");
 
     const darkMode = document.body.classList.contains("dark-mode");
 
-    themeToggle.textContent = darkMode ? "☀️" : "🌙";
+    themeToggle.textContent = darkMode ? "☀" : "☾";
 
-    localStorage.setItem("todoTheme", darkMode ? "dark" : "light");
+    localStorage.setItem(
+        "todoTheme",
+        darkMode ? "dark" : "light"
+    );
+
 });
 
-// Restore Theme
+// RESTORE THEME
+
 if (localStorage.getItem("todoTheme") === "dark") {
+
     document.body.classList.add("dark-mode");
-    themeToggle.textContent = "☀️";
+
+    themeToggle.textContent = "☀";
+
 }
 
-// Initial Display
+// INITIAL DISPLAY
+
 renderTasks();
